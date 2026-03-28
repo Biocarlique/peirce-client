@@ -1,65 +1,192 @@
-import Image from "next/image";
+"use client";
+import React, { useState } from "react";
+import { Observations } from "$/components/Observations";
+import Link from "next/link";
+import { Modal } from "$/components/Modal";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+const App: React.FC = () => {
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const handleChangeModal = (isModalOpen: boolean) =>
+        setIsModalOpen(isModalOpen);
+
+    return (
+        <>
+            <div style={{ padding: "20px", fontFamily: "sans-serif" }}>
+                {/* Форма наблюдений */}
+                <Observations />
+                <hr />
+
+                {/* Форма для гипотез */}
+                {/* <form id="hypotheses" onSubmit={handleSubmit}>
+                    <h4>Hypotheses</h4>
+                    <label htmlFor="linkedToObsID">linkedToObsID</label>
+                    <select name="linkedToObsID" id="linkedToObsID">
+                        <option value="">-- Выберите наблюдение --</option>
+                    </select>
+                    <br />
+
+                    <label htmlFor="explanation">explanation</label>
+                    <textarea name="explanation" id="explanation"></textarea>
+                    <br />
+
+                    <label htmlFor="solution">solution</label>
+                    <textarea name="solution" id="solution"></textarea>
+                    <br />
+
+                    <label htmlFor="success-criterion">successCriterion</label>
+                    <textarea
+                        name="successCriterion"
+                        id="success-criterion"
+                    ></textarea>
+                    <br />
+
+                    <label htmlFor="environment-setup">environmentSetup</label>
+                    <textarea
+                        name="environmentSetup"
+                        id="environment-setup"
+                    ></textarea>
+                    <br />
+
+                    <label htmlFor="heuristic">heuristic</label>
+                    <input type="text" name="heuristic" id="heuristic" />
+                    <br />
+
+                    <hr />
+                    <h4>Conditions</h4>
+
+                    <label htmlFor="minTestDuration">minTestDuration</label>
+                    <input
+                        type="number"
+                        name="minTestDuration"
+                        id="minTestDuration"
+                        defaultValue="7"
+                        placeholder="Запишите кол-во дней"
+                    />
+                    <br />
+
+                    <label htmlFor="consecutiveFailsThreshold">
+                        consecutiveFailsThreshold
+                    </label>
+                    <input
+                        type="number"
+                        name="consecutiveFailsThreshold"
+                        id="consecutiveFailsThreshold"
+                        defaultValue="2"
+                    />
+                    <br />
+
+                    <label htmlFor="weeklySkipsThreshold">
+                        weeklySkipsThreshold
+                    </label>
+                    <input
+                        type="number"
+                        name="weeklySkipsThreshold"
+                        id="weeklySkipsThreshold"
+                        defaultValue="2"
+                    />
+                    <br />
+
+                    <label htmlFor="minSuccessRate">minSuccessRate (%)</label>
+                    <input
+                        type="number"
+                        name="minSuccessRate"
+                        id="minSuccessRate"
+                        defaultValue="80"
+                    />
+                    <br />
+                    <button type="submit">hypotheses</button>
+                </form> */}
+
+                <hr />
+
+                {/* Форма для заполнения таблицы */}
+                {/* <form id="practice-log" onSubmit={handleSubmit}>
+                    <h4>Practice Log</h4>
+                    <label htmlFor="linkedToHypoID">linkedToHypoID</label>
+                    <select name="linkedToHypoID" id="linkedToHypoID">
+                        <option value="">-- Выберите гипотезу --</option>
+                    </select>
+                    <br />
+
+                    <label htmlFor="date">Date</label>
+                    <input type="date" name="date" id="date" />
+                    <br />
+
+                    <label htmlFor="situationDetails">situationDetails</label>
+                    <textarea
+                        name="situationDetails"
+                        id="situationDetails"
+                    ></textarea>
+                    <br />
+
+                    <label htmlFor="attemptMade">attemptMade</label>
+                    <input type="checkbox" name="attemptMade" id="attemptMade" />
+                    <br />
+
+                    <label htmlFor="outcome">outcome</label>
+                    <select name="outcome" id="outcome">
+                        <option value="">--- Выберите результат ---</option>
+                        <option value="success">success</option>
+                        <option value="failure">failure</option>
+                    </select>
+                    <br />
+
+                    <label htmlFor="relatedNotes">relatedNotes</label>
+                    <textarea name="relatedNotes" id="relatedNotes"></textarea>
+                    <br />
+
+                    <button type="submit">practice-log</button>
+                </form> */}
+
+                <hr />
+
+                {/* Список с наблюдениями */}
+                <ul id="observations-list"></ul>
+
+                {/* Список с гипотезами */}
+                <ul id="hypotheses-list"></ul>
+
+                {/* Таблица с Логом Практики */}
+                <table
+                    id="practice-log-table"
+                    border={1}
+                    style={{
+                        width: "100%",
+                        textAlign: "left",
+                        borderCollapse: "collapse",
+                    }}
+                >
+                    <thead>
+                        <tr>
+                            <th>Log ID</th>
+                            <th>Hypo ID</th>
+                            <th>Date</th>
+                            <th>Situation details</th>
+                            <th>Attempt</th>
+                            <th>Outcome</th>
+                            <th>Related notes</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="practice-log__body">
+                        {/* Данные будут здесь при динамическом рендеринге */}
+                    </tbody>
+                </table>
+            </div>
+            <Link href={"/counter"} className="bg-red-500 text-blue-500">
+                Link to counter page
+            </Link>
+            <Modal isModalOpen={isModalOpen} setIsModalOpen={handleChangeModal}>
+                <Observations />
+            </Modal>
+            <button
+                onClick={() => setIsModalOpen((isModalOpen) => !isModalOpen)}
+                className="bg-amber-600"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
-}
+                Open
+            </button>
+        </>
+    );
+};
+
+export default App;
